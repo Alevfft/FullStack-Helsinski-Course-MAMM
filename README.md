@@ -1,2 +1,2 @@
 # FullStack-Helsinski-Course-MAMM
-Here i will upload all of the excercises that the FullStack Course from the University of Helsinski requieres. 
+This repository has all of the requiered exercises for the FullStack Course from the University of Helsinki.
