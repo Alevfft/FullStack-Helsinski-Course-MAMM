@@ -4,11 +4,12 @@ const Button = ({ text, onClick }) => <button onClick={onClick}>{text}</button>;
 
 const StatisticLine = ({ text, value }) => {
   return (
-    <div>
-      <p>
-        {text}: {value}
-      </p>
-    </div>
+    <>
+      <tr>
+        <td>{text}</td> 
+        <td>{value}</td>
+      </tr>
+    </>
   );
 };
 
@@ -22,12 +23,19 @@ const Statistics = ({ states, good, neutral, bad, votes, sumatory }) => {
   }
   return (
     <div>
-      <StatisticLine text={states.text[0]} value={good} />
-      <StatisticLine text={states.text[1]} value={neutral} />
-      <StatisticLine text={states.text[2]} value={bad} />
-      <StatisticLine text="all" value={sumatory} />
-      <StatisticLine text="average" value={votes / sumatory} />
-      <StatisticLine text="positive" value={(good / sumatory) * 100 + " %"} />
+      <table>
+        <tbody>
+          <StatisticLine text={states.text[0]} value={good} />
+          <StatisticLine text={states.text[1]} value={neutral} />
+          <StatisticLine text={states.text[2]} value={bad} />
+          <StatisticLine text="all" value={sumatory} />
+          <StatisticLine text="average" value={votes / sumatory} />
+          <StatisticLine
+            text="positive"
+            value={(good / sumatory) * 100 + " %"}
+          />
+        </tbody>
+      </table>
     </div>
   );
 };
