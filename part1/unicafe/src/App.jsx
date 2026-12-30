@@ -2,35 +2,40 @@ import { useState } from "react";
 
 const Button = ({ text, onClick }) => <button onClick={onClick}>{text}</button>;
 
-const Statistics = ({ good, neutral, bad, votes, sumatory }) => {
+const StatisticLine = ({ text, value }) => {
+  return (
+    <div>
+      <p>
+        {text}: {value}
+      </p>
+    </div>
+  );
+};
+
+const Statistics = ({ states, good, neutral, bad, votes, sumatory }) => {
   if (sumatory === 0) {
     return (
       <div>
-        <h2>Statistics</h2>
         <p>No feedback given</p>
       </div>
     );
   }
-  return(
+  return (
     <div>
-    <h2>Statistics</h2>
-    <p>Good: {good}</p>
-    <p>Neutral: {neutral}</p>
-    <p>Bad: {bad}</p>
-    <br></br>
-    <p>Sumatory: {sumatory}</p>
-    <p>Average: {votes / sumatory}</p>
-    <p>Positive: {(good / sumatory) * 100}%</p>
-  </div>
-  )
-  
+      <StatisticLine text={states.text[0]} value={good} />
+      <StatisticLine text={states.text[1]} value={neutral} />
+      <StatisticLine text={states.text[2]} value={bad} />
+      <StatisticLine text="all" value={sumatory} />
+      <StatisticLine text="average" value={votes / sumatory} />
+      <StatisticLine text="positive" value={(good / sumatory) * 100 + " %"} />
+    </div>
+  );
 };
 
 const App = () => {
   const [good, setGood] = useState(0);
   const [neutral, setNeutral] = useState(0);
   const [bad, setBad] = useState(0);
-
   const [sumatory, setSumatory] = useState(0);
   const [votes, setVotes] = useState(0);
 
@@ -64,8 +69,9 @@ const App = () => {
           setVotes(votes - 1);
         }}
       />
-
+      <h2>Statistics</h2>
       <Statistics
+        states={states}
         good={good}
         neutral={neutral}
         bad={bad}
