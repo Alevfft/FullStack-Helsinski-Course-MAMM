@@ -1,8 +1,6 @@
 import { useState } from "react";
 
-
 const Votes = ({ positionVote }) => {
- 
   return (
     <div>
       <p>has {positionVote} votes</p>
@@ -10,13 +8,13 @@ const Votes = ({ positionVote }) => {
   );
 };
 const Anecdote = ({ position, anecdotes }) => {
-
   return (
     <div>
-      <h1>{anecdotes[position]}</h1>
+      <p>{anecdotes[position]}</p>
     </div>
   );
 };
+
 
 const App = () => {
   const anecdotes = [
@@ -39,16 +37,24 @@ const App = () => {
     const copy = [...votes];
     copy[selected] += 1;
     setVotes(copy);
-  }
+  };
+  const mostVotes = () => {
+    const mostVoted = votes.indexOf(Math.max(...votes));
+    return mostVoted;
+  };
 
   return (
     <div>
+      <h2>Anecdote of the day</h2>
       <Anecdote position={selected} anecdotes={anecdotes} />
       <Votes positionVote={votes[selected]} />
-
+      <h2>Anecdote with most votes</h2>
+      <Anecdote position={mostVotes()} anecdotes={anecdotes} />
+      <Votes positionVote={votes[mostVotes()]} />
+      <hr></hr>
       <button onClick={random}>next anecdote</button>
       <button onClick={vote}>vote anecdote</button>
-      <p>{selected}</p>
+      <p>Anecdote {selected + 1 }</p>
     </div>
   );
 };
