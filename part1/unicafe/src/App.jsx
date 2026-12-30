@@ -3,7 +3,14 @@ import { useState } from "react";
 const Button = ({ text, onClick }) => <button onClick={onClick}>{text}</button>;
 
 const Statistics = ({ good, neutral, bad, votes, sumatory }) => {
- 
+  if (sumatory === 0) {
+    return (
+      <div>
+        <h2>Statistics</h2>
+        <p>No feedback given</p>
+      </div>
+    );
+  }
   return(
     <div>
     <h2>Statistics</h2>
