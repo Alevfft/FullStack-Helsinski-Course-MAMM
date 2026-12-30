@@ -1,18 +1,20 @@
 import { useState } from "react";
 
-const Anecdote = ({ position, anecdotes }) => {
-  if (typeof position != 'number') {
-    return (
-     <div>
-      <p>Press the button to show an anecdote</p>
-    </div>
-    );
-  }
+
+const Votes = ({ positionVote }) => {
+ 
   return (
-    
-     <div>
-        <h1>{anecdotes[position]}</h1>
-      </div>
+    <div>
+      <p>has {positionVote} votes</p>
+    </div>
+  );
+};
+const Anecdote = ({ position, anecdotes }) => {
+
+  return (
+    <div>
+      <h1>{anecdotes[position]}</h1>
+    </div>
   );
 };
 
@@ -28,15 +30,24 @@ const App = () => {
     "The only way to go fast, is to go well.",
   ];
 
-  const [selected, setSelected] = useState([]);
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
+  const [selected, setSelected] = useState(0);
   const random = () => {
     setSelected(Math.floor(Math.random() * anecdotes.length));
   };
+  const vote = () => {
+    const copy = [...votes];
+    copy[selected] += 1;
+    setVotes(copy);
+  }
 
   return (
     <div>
       <Anecdote position={selected} anecdotes={anecdotes} />
+      <Votes positionVote={votes[selected]} />
+
       <button onClick={random}>next anecdote</button>
+      <button onClick={vote}>vote anecdote</button>
       <p>{selected}</p>
     </div>
   );
