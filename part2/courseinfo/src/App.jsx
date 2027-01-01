@@ -1,12 +1,17 @@
 const Course = ({course}) => {
+  
+  let total = 0
+
+  course.parts.forEach(element => {
+    total += element.exercises
+    
+  })
 
   return(
   <div>
     <h1>{course.name}</h1>
     {course.parts.map( lines =>  <div key={lines.id} >  <p> {lines.name} {lines.exercises}</p></div> )}
-    <div>
-      
-    </div>
+    <p>Total of <strong>{total}</strong>exercises</p>
   </div>
   
   
